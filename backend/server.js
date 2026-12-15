@@ -1,20 +1,18 @@
-require('dotenv').config();
-const app = require('./src/app');
-const pool = require('./src/config/db');
+require("dotenv").config();
+
+const app = require("./index");
+const connectDatabase = require("./config/db");
 
 const PORT = process.env.PORT || 3000;
 
 async function startServer() {
   try {
-    const connection = await pool.getConnection();
-    connection.release();
-    console.log('Koneksi database MySQL (warungku) berhasil.');
-
-    app.listen(PORT, () => {
-      console.log(`Server WarungKu berjalan di http://localhost:${PORT}`);
+    await connectDatabase();
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`WarungKu API jalan di port ${PORT}`);
     });
-  } catch (err) {
-    console.error('Gagal terhubung ke MySQL:', err.message);
+  } catch (error) {
+    console.error("Database initialization failed:", error.message);
     process.exit(1);
   }
 }
