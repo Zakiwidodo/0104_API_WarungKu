@@ -16,8 +16,7 @@ module.exports = (sequelize, DataTypes) => {
     }
   }, {
     tableName: "categories",
-    createdAt: "created_at",
-    updatedAt: "updated_at"
+    timestamps: false
   });
 
   Kategori.associate = (db) => {
