@@ -20,8 +20,7 @@ module.exports = (sequelize, DataTypes) => {
     }
   }, {
     tableName: "suppliers",
-    createdAt: "created_at",
-    updatedAt: "updated_at"
+    timestamps: false
   });
 
   Supplier.associate = (db) => {
